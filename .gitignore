@@ -144,3 +144,5 @@ Thumbs.db
 *.sqlite3
 config.bat
 node_modules
+
+# Keep secrets and local editor settings out of git
