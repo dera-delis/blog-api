@@ -6,12 +6,11 @@ This Blog API deploys to **Vercel** (FastAPI serverless) with **Neon Postgres**.
 
 After production deploy:
 
-- API: https://blog-api-victor-delis-projects.vercel.app
-- Docs: https://blog-api-victor-delis-projects.vercel.app/docs
-- Health: https://blog-api-victor-delis-projects.vercel.app/health
+- API: https://fastapi-blog-api.vercel.app
+- Docs: https://fastapi-blog-api.vercel.app/docs
+- Health: https://fastapi-blog-api.vercel.app/health
 
-Custom domain (pending Cloudflare DNS): `https://blog-api.deradelis.dev`  
-Short `*.vercel.app` aliases like `blog-api-live` / `blog-api-omega-liard` currently resolve to unreachable edge IPs from some networks; use the team production URL or the custom domain once DNS is applied.
+Optional brand domain (Cloudflare DNS): `https://blog-api.rainshub.tech`
 
 GitHub Actions runs tests and lint on every push/PR. Vercel deploys automatically when `master`/`main` updates (repo is linked in the Vercel project).
 
