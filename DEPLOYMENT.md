@@ -1,221 +1,84 @@
-# 🚀 Deployment Guide for Recruiters
+# Deployment Guide
 
-This guide will help you deploy your Blog API live so recruiters can see it in action!
+This Blog API deploys to **Vercel** (FastAPI serverless) with **Neon Postgres**.
 
-## 🌟 **Quick Deploy to Northflank (Recommended)**
+## Live endpoints
 
-### **Step 1: Prepare Your Repository**
-1. Make sure your code is pushed to GitHub
-2. Ensure you have these files in your repo:
-   - `Dockerfile` ✅
-   - `requirements.txt` ✅
-   - `app/main.py` ✅
-   - `northflank.yaml` ✅ (configuration reference)
+After production deploy:
 
-### **Step 2: Deploy to Northflank**
+- API: https://blog-api-omega-liard.vercel.app
+- Docs: https://blog-api-omega-liard.vercel.app/docs
+- Health: https://blog-api-omega-liard.vercel.app/health
 
-#### **Option A: Using Northflank Web UI (Easiest)**
+GitHub Actions runs tests and lint on every push/PR. Vercel deploys automatically when `master`/`main` updates (repo is linked in the Vercel project).
 
-1. Go to [northflank.com](https://northflank.com) and sign up/login
-2. Click **"New Project"** or select an existing project
-3. Click **"Add Service"** → **"Container Service"**
-4. Connect your GitHub repository
-5. Configure the service:
-   - **Name**: `blog-api`
-   - **Build Type**: Dockerfile
-   - **Dockerfile Path**: `Dockerfile`
-   - **Port**: `8000`
-   - **Public Port**: Enable (for HTTP access)
-6. Add environment variables:
-   - `DATABASE_URL` (will be set after creating database)
-   - `SECRET_KEY` (generate a secure random string)
-   - `ALGORITHM=HS256`
-   - `ACCESS_TOKEN_EXPIRE_MINUTES=30`
-   - `DEBUG=false`
-   - `API_V1_STR=/api/v1`
-   - `PROJECT_NAME=Blog API`
-7. Create a PostgreSQL database:
-   - Click **"Add Service"** → **"Database"** → **"PostgreSQL"**
-   - **Name**: `blog-api-db`
-   - **Version**: `15`
-   - **Database Name**: `blog_api`
-8. Link the database to your service:
-   - In your service settings, set `DATABASE_URL` to the connection string provided by Northflank
-9. Click **"Deploy"** and wait for deployment
+## Quick deploy (CLI)
 
-#### **Option B: Using Northflank CLI**
+### Prerequisites
 
-1. Install Northflank CLI:
-   ```bash
-   npm install -g @northflank/cli
-   # or
-   curl -fsSL https://cli.northflank.com/install.sh | sh
-   ```
+- Vercel CLI (`npm i -g vercel`) and login
+- Linked project: `vercel link --yes --project blog-api`
+- Neon resource connected (sets `DATABASE_URL`)
 
-2. Login to Northflank:
-   ```bash
-   nf login
-   ```
+### Environment variables
 
-3. Create a project:
-   ```bash
-   nf project create blog-api-project
-   ```
+Required (Neon usually injects `DATABASE_URL` automatically):
 
-4. Create the database service:
-   ```bash
-   nf service create database blog-api-db \
-     --type postgresql \
-     --version 15 \
-     --database blog_api
-   ```
+| Variable | Notes |
+| --- | --- |
+| `DATABASE_URL` | Neon pooled Postgres URL |
+| `SECRET_KEY` | Strong random secret |
+| `ALGORITHM` | `HS256` |
+| `ACCESS_TOKEN_EXPIRE_MINUTES` | `30` |
+| `DEBUG` | `false` in production |
+| `API_V1_STR` | `/api/v1` |
+| `PROJECT_NAME` | `Blog API` |
 
-5. Create the application service:
-   ```bash
-   nf service create container blog-api \
-     --dockerfile Dockerfile \
-     --port 8000 \
-     --public \
-     --env DATABASE_URL=<database-connection-string> \
-     --env SECRET_KEY=<your-secret-key> \
-     --env ALGORITHM=HS256 \
-     --env ACCESS_TOKEN_EXPIRE_MINUTES=30 \
-     --env DEBUG=false \
-     --env API_V1_STR=/api/v1 \
-     --env PROJECT_NAME="Blog API"
-   ```
-
-6. Deploy:
-   ```bash
-   nf service deploy blog-api
-   ```
-
-### **Step 3: Access Your Live API**
-- **API Base URL**: `https://p01--blog-api--vjph2yyvn7yg.code.run`
-- **Interactive Docs**: `https://p01--blog-api--vjph2yyvn7yg.code.run/docs`
-- **Health Check**: `https://p01--blog-api--vjph2yyvn7yg.code.run/health`
-
-## 🎯 **What Recruiters Will See**
-
-### **Live API Endpoints**
-- ✅ **Authentication**: `/api/v1/auth/signup`, `/api/v1/auth/login`
-- ✅ **User Management**: `/api/v1/users/`
-- ✅ **Blog Posts**: `/api/v1/posts/`
-- ✅ **Interactive Documentation**: Swagger UI at `/docs`
-
-### **Professional Features**
-- 🔐 **JWT Authentication** with secure password hashing
-- 🗄️ **PostgreSQL Database** with proper relationships
-- 📝 **Database Migrations** using Alembic
-- 🧪 **Comprehensive Testing** with pytest
-- 🐳 **Docker Containerization**
-- 📚 **Auto-generated API Documentation**
-
-## 🔧 **Alternative Deployment Options**
-
-### **Railway.app**
-- Free tier: $5 monthly credit
-- Very simple deployment
-- PostgreSQL included
-
-### **Fly.io**
-- Free tier: 3 shared-cpu VMs
-- Global deployment
-- PostgreSQL available
-
-### **Heroku**
-- Free tier discontinued
-- Paid plans available
-- Very reliable
-
-## 📱 **Testing Your Live API**
-
-### **1. Health Check**
 ```bash
-curl https://p01--blog-api--vjph2yyvn7yg.code.run/health
+# Example: add SECRET_KEY for production
+echo "your-secret" | vercel env add SECRET_KEY --environment production --sensitive --yes
 ```
 
-### **2. Create a User**
+### Deploy
+
 ```bash
-curl -X POST "https://p01--blog-api--vjph2yyvn7yg.code.run/api/v1/auth/signup" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "email": "test@example.com",
-    "username": "testuser",
-    "password": "password123"
-  }'
+vercel deploy --prod --yes
 ```
 
-### **3. Login**
+### Local check against Vercel env
+
 ```bash
-curl -X POST "https://p01--blog-api--vjph2yyvn7yg.code.run/api/v1/auth/login" \
-  -H "Content-Type: application/x-www-form-urlencoded" \
-  -d "username=testuser&password=password123"
+vercel env pull .env.local
+uvicorn app.main:app --reload
+# or
+vercel dev
 ```
 
-### **4. Create a Blog Post**
+## How Vercel serves this app
+
+1. `api/index.py` exports the FastAPI `app` from `app.main`
+2. `vercel.json` routes all traffic to that Python function
+3. `.python-version` pins Python 3.11
+4. SQLAlchemy uses `NullPool` for serverless-safe connections
+
+## GitHub workflow
+
+`.github/workflows/ci.yml` runs:
+
+1. **test** — pytest against Postgres 15
+2. **lint** — flake8, black, isort
+3. **vercel-config** — verifies `vercel.json`, `api/index.py`, and `.python-version`
+
+Production hosting is handled by Vercel’s Git integration (not a separate deploy job).
+
+## Docker / local alternative
+
+Docker Compose still works for local full-stack runs:
+
 ```bash
-curl -X POST "https://p01--blog-api--vjph2yyvn7yg.code.run/api/v1/posts/" \
-  -H "Authorization: Bearer YOUR_ACCESS_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "title": "My First Blog Post",
-    "content": "This is the content of my blog post.",
-    "published": true
-  }'
+docker-compose up --build
 ```
 
-## 🌐 **Share with Recruiters**
+## Optional: Northflank / container hosts
 
-### **Portfolio Links**
-- **Live API**: `https://p01--blog-api--vjph2yyvn7yg.code.run`
-- **Interactive Docs**: `https://p01--blog-api--vjph2yyvn7yg.code.run/docs`
-- **GitHub Repo**: `https://github.com/yourusername/blog-api`
-- **README**: `https://github.com/yourusername/blog-api#readme`
-
-### **What This Demonstrates**
-- ✅ **Backend Development**: FastAPI with modern Python practices
-- ✅ **Database Design**: PostgreSQL with SQLAlchemy ORM
-- ✅ **Authentication**: JWT implementation with security
-- ✅ **API Design**: RESTful endpoints with proper documentation
-- ✅ **Testing**: Comprehensive test coverage
-- ✅ **DevOps**: Containerization and deployment
-- ✅ **Documentation**: Professional README and API docs
-
-## 🚨 **Troubleshooting**
-
-### **Common Issues**
-1. **Build Fails**: Check `requirements.txt` and Python version in Dockerfile
-2. **Database Connection**: Ensure `DATABASE_URL` is set correctly and database is running
-3. **Port Issues**: Northflank automatically handles port mapping
-4. **CORS Errors**: Check CORS configuration in `main.py`
-5. **Migrations**: Run Alembic migrations after database is created:
-   ```bash
-   # In Northflank, use the service shell or add a one-time job
-   alembic upgrade head
-   ```
-
-### **Get Help**
-- Check Northflank deployment logs in the dashboard
-- Review GitHub Actions CI/CD
-- Test locally with Docker first
-- Northflank Support: [support.northflank.com](https://support.northflank.com)
-
-## 🎉 **Success!**
-
-Once deployed, your Blog API will be live and accessible to recruiters worldwide! They can:
-- Test all endpoints interactively
-- See your code quality and architecture
-- Understand your technical skills
-- Experience your API in real-time
-
-**Perfect for showcasing your backend development skills!** 🚀
-
-## 📝 **Northflank Advantages**
-
-- ✅ **Multi-Cloud Support**: Deploy across AWS, GCP, Azure, and more
-- ✅ **Kubernetes Simplified**: Automatic Kubernetes management
-- ✅ **Great Developer Experience**: UI, CLI, and API interfaces
-- ✅ **CI/CD Integration**: Automatic builds and deployments
-- ✅ **High-Quality Support**: Excellent customer support
-- ✅ **Scalable**: Easy to scale as your project grows
+`northflank.yaml` and the `Dockerfile` remain available if you prefer a long-running container instead of serverless. Prefer Vercel + Neon for the live portfolio demo.

@@ -1,12 +1,13 @@
 # Blog API with Authentication
 
-[![Python](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
+[![Python](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/downloads/)
 [![FastAPI](https://img.shields.io/badge/fastapi-0.104.1-green.svg)](https://fastapi.tiangolo.com/)
 [![PostgreSQL](https://img.shields.io/badge/postgresql-15-blue.svg)](https://www.postgresql.org/)
 [![Docker](https://img.shields.io/badge/docker-ready-blue.svg)](https://www.docker.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Tests](https://img.shields.io/badge/tests-passing-green.svg)](https://github.com/dera-delis/blog-api)
 [![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-blue.svg)](https://github.com/dera-delis/blog-api/actions)
+[![Deployed on Vercel](https://img.shields.io/badge/Deployed%20on-Vercel-black.svg)](https://vercel.com)
 
 A secure, production-ready Blog API built with FastAPI, PostgreSQL, and JWT authentication. This project demonstrates modern backend development practices and is perfect for portfolio projects.
 
@@ -52,7 +53,7 @@ A secure, production-ready Blog API built with FastAPI, PostgreSQL, and JWT auth
 
 ## 🛠 Tech Stack
 
-- **Backend**: FastAPI (Python 3.11+)
+- **Backend**: FastAPI (Python 3.12+)
 - **Database**: PostgreSQL
 - **ORM**: SQLAlchemy
 - **Authentication**: JWT with python-jose
@@ -64,7 +65,7 @@ A secure, production-ready Blog API built with FastAPI, PostgreSQL, and JWT auth
 
 ## 📋 Prerequisites
 
-- Python 3.11 or higher
+- Python 3.12 or higher
 - Docker and Docker Compose (for containerized setup)
 - PostgreSQL (if running locally)
 
@@ -131,22 +132,22 @@ A secure, production-ready Blog API built with FastAPI, PostgreSQL, and JWT auth
 
 ## 🎯 Live Demo
 
-> **🚀 LIVE NOW**: Your Blog API is deployed and ready for recruiters to test!
+> **🚀 LIVE NOW**: Blog API is deployed on **Vercel** (Neon Postgres) and ready to test.
 
-**Interactive API Documentation**: Test all endpoints directly at:
-- **Swagger UI**: <a href="https://p01--blog-api--vjph2yyvn7yg.code.run/docs" target="_blank">https://p01--blog-api--vjph2yyvn7yg.code.run/docs</a>
+**Interactive API Documentation**:
+- **Swagger UI**: <a href="https://blog-api-omega-liard.vercel.app/docs" target="_blank">https://blog-api-omega-liard.vercel.app/docs</a>
 
 ### 🌐 **Live API Endpoints**
 
-<a href="https://p01--blog-api--vjph2yyvn7yg.code.run/" target="_blank">
+<a href="https://blog-api-omega-liard.vercel.app/" target="_blank">
 <img src="https://img.shields.io/badge/Live_API-Test_Now-green?style=for-the-badge&logo=api" alt="Live API">
 </a>
-<a href="https://p01--blog-api--vjph2yyvn7yg.code.run/docs" target="_blank">
+<a href="https://blog-api-omega-liard.vercel.app/docs" target="_blank">
 <img src="https://img.shields.io/badge/API_Docs-Interactive_Testing-blue?style=for-the-badge&logo=swagger" alt="API Docs">
 </a>
 
 **Click the buttons above to:**
-- **Live API**: Test your working backend
+- **Live API**: Test the working backend on Vercel
 - **API Docs**: Interactive Swagger UI documentation
 
 ## 📸 Screenshots
@@ -306,16 +307,18 @@ pytest tests/test_auth.py
 pytest -v
 ```
 
-### Continuous Integration
+### Continuous Integration & Deployment
 
-This project uses **GitHub Actions** for automated testing and code quality checks:
+This project uses **GitHub Actions** + **Vercel**:
 
 - ✅ **Automated Tests**: Runs on every push and pull request
 - ✅ **Code Quality**: Linting with flake8, black, and isort
 - ✅ **Coverage Reports**: Test coverage tracking
 - ✅ **Database Testing**: PostgreSQL integration tests
+- ✅ **Vercel Config Check**: Verifies `vercel.json` / `api/index.py` on CI
+- ✅ **Production Deploy**: Vercel auto-deploys from the linked GitHub repo
 
-**CI/CD Status**: ![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-blue.svg)
+**CI/CD Status**: ![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-blue.svg) ![Vercel](https://img.shields.io/badge/Host-Vercel-black.svg)
 
 ## 📁 Project Structure
 
@@ -342,9 +345,13 @@ blog-api/
 │   └── test_posts.py        # Post tests
 ├── alembic/                 # Database migrations
 ├── requirements.txt         # Python dependencies
+├── api/
+│   └── index.py            # Vercel FastAPI entrypoint
+├── vercel.json             # Vercel routing / Python build
 ├── Dockerfile              # Docker configuration
 ├── docker-compose.yml      # Docker Compose setup
 ├── alembic.ini             # Alembic configuration
+├── DEPLOYMENT.md           # Vercel + Neon deployment guide
 └── README.md               # This file
 ```
 
@@ -369,31 +376,40 @@ PROJECT_NAME=Blog API
 
 ## 🚀 Deployment
 
+### Vercel (recommended)
+
+Production host is **Vercel** with **Neon Postgres**.
+
+```bash
+# Link once
+vercel link --yes --project blog-api
+
+# Deploy production
+vercel deploy --prod --yes
+```
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for Neon setup, env vars, and CI notes.
+
 ### Production Considerations
 
 1. **Security**:
-   - Change the default `SECRET_KEY`
-   - Use environment variables for sensitive data
-   - Configure CORS properly for your domain
-   - Use HTTPS in production
+   - Set a strong `SECRET_KEY` in Vercel env vars
+   - Never commit `.env` / `.env.local`
+   - Configure CORS for your frontend domain when you add one
 
 2. **Database**:
-   - Use a managed PostgreSQL service
-   - Set up proper backups
-   - Configure connection pooling
+   - Neon provides pooled `DATABASE_URL` for serverless
+   - Use `DATABASE_URL_UNPOOLED` for Alembic migrations when needed
 
-3. **Performance**:
-   - Use a production ASGI server (Gunicorn + Uvicorn)
-   - Set up reverse proxy (Nginx)
-   - Configure caching (Redis)
+3. **Serverless notes**:
+   - SQLAlchemy uses `NullPool` for Vercel Functions
+   - Cold starts may briefly wake the Neon free-tier database
 
-### Docker Production Build
+### Docker (local / alternative hosts)
 
 ```bash
-# Build production image
 docker build -t blog-api:prod .
 
-# Run with production settings
 docker run -d \
   -p 8000:8000 \
   -e DATABASE_URL=your_production_db_url \

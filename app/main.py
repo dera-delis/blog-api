@@ -6,8 +6,11 @@ from app.database import engine
 from app.models import Base
 from app.routers import auth, posts, users
 
-# Create database tables
-Base.metadata.create_all(bind=engine)
+# Create database tables (safe if already present; retries on next cold start if DB is waking)
+try:
+    Base.metadata.create_all(bind=engine)
+except Exception:
+    pass
 
 # Create FastAPI app
 app = FastAPI(

@@ -14,7 +14,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Copy application code
 COPY . .
 
-# Expose port (Northflank will set PORT env var)
+# Expose port (platforms may override via PORT)
 EXPOSE 8000
 
 # Run the application (use PORT env var if set, otherwise default to 8000)
