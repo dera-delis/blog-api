@@ -135,14 +135,14 @@ A secure, production-ready Blog API built with FastAPI, PostgreSQL, and JWT auth
 > **🚀 LIVE NOW**: Blog API is deployed on **Vercel** (Neon Postgres) and ready to test.
 
 **Interactive API Documentation**:
-- **Swagger UI**: <a href="https://blog-api-victor-delis-projects.vercel.app/docs" target="_blank">https://blog-api-victor-delis-projects.vercel.app/docs</a>
+- **Swagger UI**: <a href="https://blog-api-live.vercel.app/docs" target="_blank">https://blog-api-live.vercel.app/docs</a>
 
 ### 🌐 **Live API Endpoints**
 
-<a href="https://blog-api-victor-delis-projects.vercel.app/" target="_blank">
+<a href="https://blog-api-live.vercel.app/" target="_blank">
 <img src="https://img.shields.io/badge/Live_API-Test_Now-green?style=for-the-badge&logo=api" alt="Live API">
 </a>
-<a href="https://blog-api-victor-delis-projects.vercel.app/docs" target="_blank">
+<a href="https://blog-api-live.vercel.app/docs" target="_blank">
 <img src="https://img.shields.io/badge/API_Docs-Interactive_Testing-blue?style=for-the-badge&logo=swagger" alt="API Docs">
 </a>
 
