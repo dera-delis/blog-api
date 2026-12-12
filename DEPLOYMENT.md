@@ -6,9 +6,9 @@ This Blog API deploys to **Vercel** (FastAPI serverless) with **Neon Postgres**.
 
 After production deploy:
 
-- API: https://blog-api-omega-liard.vercel.app
-- Docs: https://blog-api-omega-liard.vercel.app/docs
-- Health: https://blog-api-omega-liard.vercel.app/health
+- API: https://blog-api-victor-delis-projects.vercel.app
+- Docs: https://blog-api-victor-delis-projects.vercel.app/docs
+- Health: https://blog-api-victor-delis-projects.vercel.app/health
 
 GitHub Actions runs tests and lint on every push/PR. Vercel deploys automatically when `master`/`main` updates (repo is linked in the Vercel project).
 
